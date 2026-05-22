@@ -1,0 +1,22 @@
+package kordyban.crossplatform2
+
+import androidx.lifecycle.ViewModel
+import co.touchlab.kermit.Logger
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+
+private val logger = Logger.withTag("AboutViewModel")
+
+class AboutViewModel : ViewModel() {
+
+  private val _systemInfo = MutableStateFlow(loadSystemInfo())
+  val systemInfo: StateFlow<SystemInfo> = _systemInfo.asStateFlow()
+
+  private fun loadSystemInfo(): SystemInfo {
+    logger.i { "Loading system info" }
+    return getSystemInfo().also {
+      logger.d { "System info loaded: ${it.platformName}, ${it.sections.size} sections" }
+    }
+  }
+}
