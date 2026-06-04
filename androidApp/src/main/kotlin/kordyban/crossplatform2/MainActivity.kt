@@ -14,6 +14,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
 
+        appContext = applicationContext
+
         startKoin {
             modules(appModule)
         }

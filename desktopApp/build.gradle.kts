@@ -27,3 +27,12 @@ compose.desktop {
         }
     }
 }
+
+val fatJar by tasks.registering(Jar::class) {
+    dependsOn(configurations.runtimeClasspath)
+    archiveFileName.set("app.jar")
+    manifest { attributes("Main-Class" to "kordyban.crossplatform2.MainKt") }
+    from(configurations.runtimeClasspath.get().map { if (it.isDirectory) it else zipTree(it) })
+    with(tasks.jar.get())
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
