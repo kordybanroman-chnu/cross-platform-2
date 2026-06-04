@@ -8,14 +8,16 @@ import kotlinx.coroutines.flow.asStateFlow
 
 private val logger = Logger.withTag("AboutViewModel")
 
-class AboutViewModel : ViewModel() {
+class AboutViewModel(
+  private val repository: SystemInfoRepository
+) : ViewModel() {
 
   private val _systemInfo = MutableStateFlow(loadSystemInfo())
   val systemInfo: StateFlow<SystemInfo> = _systemInfo.asStateFlow()
 
   private fun loadSystemInfo(): SystemInfo {
     logger.i { "Loading system info" }
-    return getSystemInfo().also {
+    return repository.getSystemInfo().also {
       logger.d { "System info loaded: ${it.platformName}, ${it.sections.size} sections" }
     }
   }
