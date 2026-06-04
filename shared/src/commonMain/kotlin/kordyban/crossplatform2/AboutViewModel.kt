@@ -15,6 +15,18 @@ class AboutViewModel(
   private val _systemInfo = MutableStateFlow(loadSystemInfo())
   val systemInfo: StateFlow<SystemInfo> = _systemInfo.asStateFlow()
 
+  private val _openCount = MutableStateFlow(repository.getOpenCount())
+  val openCount: StateFlow<Int> = _openCount.asStateFlow()
+
+  private val _lastOpened = MutableStateFlow(repository.getLastOpened())
+  val lastOpened: StateFlow<String> = _lastOpened.asStateFlow()
+
+  init {
+    repository.recordAppOpen()
+    _openCount.value = repository.getOpenCount()
+    _lastOpened.value = repository.getLastOpened()
+  }
+
   private fun loadSystemInfo(): SystemInfo {
     logger.i { "Loading system info" }
     return repository.getSystemInfo().also {

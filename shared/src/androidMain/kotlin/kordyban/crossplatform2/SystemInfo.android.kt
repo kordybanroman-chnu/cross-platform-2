@@ -53,3 +53,5 @@ actual fun getSystemInfo(): SystemInfo {
     logger.d { "Android system info collected: ${info.sections.size} sections" }
     return info
 }
+
+actual fun currentIsoTimestamp(): String = java.time.Instant.now().toString()

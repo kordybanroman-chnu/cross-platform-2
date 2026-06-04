@@ -11,3 +11,5 @@ data class SystemInfoSection(
 )
 
 expect fun getSystemInfo(): SystemInfo
+
+expect fun currentIsoTimestamp(): String

@@ -78,3 +78,5 @@ private fun detectBrowserVersion(userAgent: String, browserName: String): String
   if (idx == -1) return "Unknown"
   return userAgent.substring(idx + token.length).substringBefore(" ").substringBefore(";")
 }
+
+actual fun currentIsoTimestamp(): String = js("new Date().toISOString()") as String

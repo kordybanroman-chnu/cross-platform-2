@@ -33,6 +33,8 @@ fun App() {
   AppTheme {
     val viewModel = koinViewModel<AboutViewModel>()
     val systemInfo by viewModel.systemInfo.collectAsState()
+    val openCount by viewModel.openCount.collectAsState()
+    val lastOpened by viewModel.lastOpened.collectAsState()
 
     Surface(
       modifier = Modifier.fillMaxSize(),
@@ -47,6 +49,9 @@ fun App() {
       ) {
         item {
           AppHeader(platformName = systemInfo.platformName)
+        }
+        item {
+          UsageCard(openCount = openCount, lastOpened = lastOpened)
         }
         items(systemInfo.sections) { section ->
           SystemInfoCard(section = section)
@@ -117,6 +122,39 @@ private fun SystemInfoCard(section: SystemInfoSection) {
         }
         InfoRow(key = key, value = value)
       }
+    }
+  }
+}
+
+@Composable
+private fun UsageCard(openCount: Int, lastOpened: String) {
+  Card(
+    modifier = Modifier.fillMaxWidth(),
+    shape = RoundedCornerShape(12.dp),
+    colors = CardDefaults.cardColors(
+      containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
+    ),
+    elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+  ) {
+    Column(modifier = Modifier.padding(16.dp)) {
+      Text(
+        text = "Використання",
+        style = MaterialTheme.typography.titleMedium,
+        color = MaterialTheme.colorScheme.primary,
+        modifier = Modifier.padding(bottom = 10.dp)
+      )
+      HorizontalDivider(
+        color = MaterialTheme.colorScheme.outlineVariant,
+        thickness = 1.dp,
+        modifier = Modifier.padding(bottom = 10.dp)
+      )
+      InfoRow(key = "Відкриттів", value = openCount.toString())
+      HorizontalDivider(
+        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
+        thickness = 0.5.dp,
+        modifier = Modifier.padding(vertical = 4.dp)
+      )
+      InfoRow(key = "Востаннє відкрито", value = lastOpened)
     }
   }
 }
